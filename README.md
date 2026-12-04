@@ -1,19 +1,27 @@
 # BrainBoost: Fish Equation
+A maths puzzle game. Count the fish in each picture, choose the signs, and reach the target before the timer ends.
 CIS045-3 Distributed Service Architectures, Assignment 1
 
 A game built on the Fish Game API, built as a full-stack web application: browser front-end, Node.js back-end and an SQLite database. Each round shows 2 to 4 fish pictures and a target number. The fish count in each picture is a number (the treasure chests are ignored); the player chooses +, -, x or ÷ between the pictures (worked left to right) to reach the target. Division puzzles always give whole numbers. A mission is 5 rounds and ends with 1 to 3 stars. Pearls (points) build up ranks, a daily streak, a profile with a fish colour, and a leaderboard that is shared by every player.
 
 ## How it fits together
 ```
+## How it fits together
+
 Browser (HTML, CSS, JavaScript, event bus)
    |  HTTP + JSON, login cookie (HttpOnly)
-Backend (Node.js, server/)        <- accounts, sessions, game rules, scores, leaderboard
+Backend (Node.js, server/)   <- accounts, sessions, game rules, scores, leaderboard
    |        |  SQL
    |     SQLite database (data/brainboost.db): users, sessions, rounds
    |  HTTPS, CSV + base64
-Fish Game API (marcconrad.com)    <- puzzle pictures and fish counts
-```
-The browser only talks to our backend. Only the backend talks to the Fish API. The answers, the timer check and the scoring are on the server, so a player cannot cheat by reading the page.
+Fish Game API (marcconrad.com)   <- puzzle pictures and fish counts
+
+The browser only talks to our backend. Only the backend talks to the Fish API.
+The answers, the timer check and the scoring are on the server, so a player
+cannot cheat by reading the page.
+
+If the Fish API is down, the server tries twice, then draws its own picture and
+the game shows "Offline practice mode".
 
 ## Run it
 1. Install Node.js 22.13 or newer. The database is built into Node, so no packages are needed to play. (Some versions print an "ExperimentalWarning" for SQLite. It is not an error.)
