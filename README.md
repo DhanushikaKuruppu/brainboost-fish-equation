@@ -1,45 +1,22 @@
 # BrainBoost: Fish Equation
+CIS045-3 Distributed Service Architectures, Assignment 1
 
-A maths puzzle game. Count the fish in each picture, choose the signs, and reach the target before the timer ends.
-
-**CIS045-3 Distributed Service Architectures, Assignment 1**
-
-BrainBoost is a full-stack web application built on the Fish Game API: a browser front end, a Node.js back end and an SQLite database.
-
-Each round shows 2 to 4 fish pictures and a target number. The fish count in each picture is a number (the treasure chests are ignored). The player chooses +, -, x or ÷ between the pictures, worked left to right, to reach the target. Division puzzles always give whole numbers.
-
-A mission is 5 rounds and ends with 1 to 3 stars. Pearls (points) build up ranks, a daily streak, a profile with a fish colour, and a leaderboard shared by every player.
-
-## Contents
-
-1. [How it fits together](#how-it-fits-together)
-2. [Run it](#run-it)
-3. [The API](#the-api)
-4. [Security](#security)
-5. [Tests](#tests)
-6. [Test the offline backup](#test-the-offline-backup-fish-api-down)
-7. [Files](#files)
-8. [The four themes](#the-four-themes)
-9. [Known limits](#known-limits)
-10. [Changes since the Week 8 version](#changes-since-the-week-8-version)
-11. [Database tables](#database-tables)
-12. [AI use and sources](#ai-use-and-sources)
+A game built on the Fish Game API, built as a full-stack web application: browser front-end, Node.js back-end and an SQLite database. Each round shows 2 to 4 fish pictures and a target number. The fish count in each picture is a number (the treasure chests are ignored); the player chooses +, -, x or ÷ between the pictures (worked left to right) to reach the target. Division puzzles always give whole numbers. A mission is 5 rounds and ends with 1 to 3 stars. Pearls (points) build up ranks, a daily streak, a profile with a fish colour, and a leaderboard that is shared by every player.
 
 ## How it fits together
 
 ```
+## How it fits together
+
 Browser (HTML, CSS, JavaScript, event bus)
    |  HTTP + JSON, login cookie (HttpOnly)
 Backend (Node.js, server/)   <- accounts, sessions, game rules, scores, leaderboard
    |        |  SQL
    |     SQLite database (data/brainboost.db): users, sessions, rounds
    |  HTTPS, CSV + base64
-Fish Game API (marcconrad.com)   <- puzzle pictures and fish counts
+Fish Game API (marcconrad.com)    <- puzzle pictures and fish counts
 ```
-
 The browser only talks to our backend. Only the backend talks to the Fish API. The answers, the timer check and the scoring are on the server, so a player cannot cheat by reading the page.
-
-If the Fish API is down, the server tries twice, then draws its own picture and the game shows "Offline practice mode".
 
 ## Run it
 
