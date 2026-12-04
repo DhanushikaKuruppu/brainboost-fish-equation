@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg"><!-- AI-assisted: written with Claude (Anthropic), Nov 2026. -->
+<symbol id="pearl" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#efe6ff" stroke="#a58fd6" stroke-width="3"/><ellipse cx="12" cy="11.5" rx="4" ry="2.6" fill="#fff" transform="rotate(-30 12 11.5)"/></symbol>
+<symbol id="flame" viewBox="0 0 32 32"><path d="M16 3C17 9 25 12 25 20A9 9 0 0 1 7 20C7 15 10 13 11 9C13 12 14 12 16 3Z" fill="#ff7a2f"/><path d="M16 14C17 17 20 18 20 22A4 4 0 0 1 12 22C12 19 15 18 16 14Z" fill="#ffd166"/></symbol>
+<symbol id="trophy" viewBox="0 0 32 32"><path d="M9 4h14v8a7 7 0 0 1-14 0z" fill="#ffc43d"/><path d="M9 7H4q0 7 6 8M23 7h5q0 7-6 8" fill="none" stroke="#ffc43d" stroke-width="2.5"/><rect x="14" y="19" width="4" height="5" fill="#e0a000"/><rect x="9" y="24" width="14" height="4" rx="1.5" fill="#e0a000"/></symbol>
+<symbol id="clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#fff" stroke="#13548a" stroke-width="3"/><path d="M16 9v7l5 3" fill="none" stroke="#13548a" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>

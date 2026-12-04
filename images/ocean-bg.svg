@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><!-- AI-assisted: written with Claude (Anthropic), Nov 2026. -->
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ee"/><stop offset=".5" stop-color="#1c8bb5"/><stop offset="1" stop-color="#0a3560"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#w)"/>
+<g fill="#fff" opacity=".1"><polygon points="180,0 330,0 640,900 380,900"/><polygon points="620,0 720,0 1040,900 820,900"/><polygon points="1010,0 1130,0 1380,900 1140,900"/><polygon points="1350,0 1430,0 1600,700 1600,900 1480,900"/></g>
+<path d="M0 600 Q200 550 400 600 T800 600 T1200 600 T1600 600 V900 H0Z" fill="#0f6a99" opacity=".45"/>
+<path d="M0 700 Q250 650 500 700 T1000 700 T1500 700 T2000 700 V900 H0Z" fill="#0b4a78" opacity=".7"/>
+<path d="M0 815 Q300 775 600 820 T1200 810 T1600 828 V900 H0Z" fill="#ead493"/>
+<path d="M0 858 Q400 828 800 862 T1600 852 V900 H0Z" fill="#d8b96d"/>
+<g fill="none" stroke="#1f9d6b" stroke-width="11" stroke-linecap="round">
+<path d="M110 830 q-26 -48 0 -92 q26 -44 0 -92"/><path d="M150 835 q22 -40 0 -76 q-20 -34 0 -70" stroke="#2bb77f"/>
+<path d="M1280 828 q-24 -44 0 -84 q24 -40 0 -84"/><path d="M1325 834 q20 -36 0 -68 q-18 -30 0 -62" stroke="#2bb77f"/>
+<path d="M820 842 q-18 -32 0 -60 q16 -28 0 -56" stroke="#35c28a" stroke-width="8"/></g>
+<g><path d="M470 850 q-10 -60 18 -70 q8 -30 30 -10 q30 -16 22 38 q8 30 -10 42Z" fill="#ff7a6b"/><path d="M1020 856 q-6 -44 14 -52 q6 -24 24 -8 q22 -10 16 30 q6 22 -8 30Z" fill="#ff9d7a"/>
+<ellipse cx="260" cy="858" rx="60" ry="26" fill="#6b7f95"/><ellipse cx="1480" cy="860" rx="70" ry="28" fill="#5d7189"/></g>
+</svg>

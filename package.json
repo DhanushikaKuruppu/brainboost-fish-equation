@@ -1,0 +1,13 @@
+{
+  "name": "brainboost",
+  "version": "3.0.0",
+  "description": "BrainBoost: Fish Equation, with a Node backend and SQLite database (CIS045-3 DSA)",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node tests/run-tests.mjs",
+    "test:ui": "node tests/ui-flow.mjs"
+  },
+  "engines": { "node": ">=22.13" },
+  "devDependencies": { "jsdom": "^26.1.0" }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrainBoost</title><link rel="icon" href="images/logo.svg"><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="sea" aria-hidden="true">
+<img class="swim" src="images/fish1.svg" alt="" style="--y:18%;--sz:110px;--t:36s;--dl:-8s">
+<img class="swim back" src="images/fish2.svg" alt="" style="--y:46%;--sz:80px;--t:30s;--dl:-14s">
+<img class="swim" src="images/fish2.svg" alt="" style="--y:68%;--sz:64px;--t:44s;--dl:-30s">
+<img class="swim back" src="images/fish1.svg" alt="" style="--y:30%;--sz:70px;--t:52s;--dl:-3s">
+<span class="bub" style="left:6%;--s:14px;--d:11s;--w:0s"></span><span class="bub" style="left:17%;--s:22px;--d:15s;--w:-6s"></span>
+<span class="bub" style="left:31%;--s:10px;--d:9s;--w:-2s"></span><span class="bub" style="left:48%;--s:18px;--d:13s;--w:-9s"></span>
+<span class="bub" style="left:63%;--s:12px;--d:10s;--w:-4s"></span><span class="bub" style="left:77%;--s:24px;--d:16s;--w:-11s"></span>
+<span class="bub" style="left:90%;--s:16px;--d:12s;--w:-7s"></span></div>
+<header><img src="images/logo.svg" alt="" width="28" height="28"> BrainBoost</header>
+<main>
+<section id="welcome">
+<img class="logo" src="images/logo.svg" alt="BrainBoost fish logo">
+<h1 class="title">Brain<span>Boost</span></h1>
+<p class="tag">Count the fish. Crack the sums. Climb the ranks.</p>
+<button class="big" data-go="login">Start playing</button>
+<p class="small">New here? <button class="link" data-go="register">Create an account</button></p>
+<ol class="steps"><li><b>1</b>Count the fish in each picture</li><li><b>2</b>Pick + &minus; &times; &divide; to hit the target</li><li><b>3</b>Beat the clock and climb the ranks</li></ol>
+<p id="teaser"></p></section>
+
+<section id="login" class="panel" hidden><h1>Welcome back</h1><p class="sub">Log in to keep your pearls and your daily streak.</p>
+<form id="loginForm"><label>Username<input name="u" autocomplete="username" required></label>
+<label>Password<input name="p" type="password" autocomplete="current-password" required></label>
+<div class="row"><button class="big2">Log in</button><button type="button" class="alt" data-go="register">Create account</button></div>
+<p class="err" id="loginErr" role="alert"></p>
+<p class="back"><button type="button" class="link" data-go="welcome">&larr; Back to start</button></p></form></section>
+
+<section id="register" class="panel" hidden><h1>Join the crew</h1><p class="sub">Make an account so the game can save your progress.</p>
+<form id="registerForm"><label>Username<input name="u" autocomplete="username" required></label>
+<label>Email<input name="e" type="email" required></label>
+<label>Password<input name="p" type="password" autocomplete="new-password" required><small class="hint">At least 8 characters</small></label>
+<div class="meter" aria-hidden="true"><i id="meterFill"></i></div><p id="meterText" class="hint" aria-live="polite"></p>
+<label>Confirm password<input name="p2" type="password" autocomplete="new-password" required></label>
+<div class="row"><button class="big2">Create account</button><button type="button" class="alt" data-go="login">Back to login</button></div>
+<p class="err" id="registerErr" role="alert"></p></form></section>
+
+<section id="dashboard" class="panel" hidden><h1>Welcome, <span id="name"></span></h1>
+<div class="mascot"><img id="mascotImg" src="images/fish1.svg" alt=""><p id="tip" class="bubble"></p></div>
+<div class="tiles"><div class="tile"><svg class="ic" aria-hidden="true"><use href="images/icons.svg#pearl"/></svg><b id="pts">0</b><span>Pearls</span></div>
+<div class="tile"><svg class="ic" aria-hidden="true"><use href="images/icons.svg#flame"/></svg><b id="streak">0</b><span>Day streak</span></div>
+<div class="tile"><svg class="ic" aria-hidden="true"><use href="images/icons.svg#trophy"/></svg><b id="rank"></b><span>Rank</span></div></div>
+<div class="next"><span id="nextTxt"></span><div class="xp"><i id="nextFill"></i></div></div>
+<div class="row"><button class="big2" data-go="setup">Dive in</button><button class="alt" data-go="progress">Progress</button><button class="alt" data-go="profile">Profile</button><button class="alt" data-go="leaderboard">Leaderboard</button><button type="button" class="logout" data-evt="logout">Log out</button></div></section>
+
+<section id="setup" class="panel" hidden><h1>Pick your dive</h1>
+<form id="setupForm"><div class="levels">
+<label class="level easy"><input type="radio" name="level" value="easy" checked><span><i class="lvl-ico">&#9733;</i><em><b>Easy</b><small>2 pictures &middot; 60 seconds</small></em></span></label>
+<label class="level medium"><input type="radio" name="level" value="medium"><span><i class="lvl-ico">&#9733;&#9733;</i><em><b>Medium</b><small>3 pictures &middot; 30 seconds</small></em></span></label>
+<label class="level hard"><input type="radio" name="level" value="hard"><span><i class="lvl-ico">&#9733;&#9733;&#9733;</i><em><b>Hard</b><small>4 pictures &middot; 15 seconds</small></em></span></label></div>
+<div class="row"><button class="big2">Start</button><button type="button" class="alt" data-go="dashboard">Back</button></div></form></section>
+
+<section id="game" class="panel game" hidden>
+<div class="hud"><span class="chip"><svg class="ic" aria-hidden="true"><use href="images/icons.svg#clock"/></svg><b id="timer">0:00</b></span><span class="chip"><svg class="ic" aria-hidden="true"><use href="images/icons.svg#pearl"/></svg><b id="score">0</b></span><span class="chip">Round <b id="round">1</b></span><button class="alt sm" data-evt="exit">Exit</button></div>
+<div id="barBox"><i id="barFill"></i></div>
+<p id="offline" class="note" hidden>Offline practice mode: the fish service could not be reached, so these pictures are drawn locally.</p>
+<div class="target"><small>TARGET</small><b id="target">?</b></div>
+<p id="prompt" aria-live="polite"></p>
+<div id="tank"><div id="pics"></div></div>
+<form id="answerForm" class="row center"><button class="big2">Check answer</button></form></section>
+
+<section id="result" class="panel" hidden><h1 id="verdict"></h1>
+<div class="reward"><small>YOU EARNED</small><b id="rPts">0</b><span>pearls</span></div>
+<div class="tiles two"><div class="tile"><svg class="ic" aria-hidden="true"><use href="images/icons.svg#flame"/></svg><b id="rStreak"></b><span>In a row</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="images/icons.svg#pearl"/></svg><b id="rScore"></b><span>This game</span></div></div>
+<p id="solution" class="solution"></p>
+<p id="summary" class="summary" hidden></p>
+<div class="row center"><button id="nextBtn" class="big2" data-evt="next">Next round</button><button id="againBtn" class="big2" data-go="setup" hidden>Play again</button><button class="alt" data-go="dashboard">Dashboard</button></div></section>
+
+<section id="profile" class="panel" hidden><h1>My profile</h1>
+<div class="who"><img id="avatarImg" class="avatar" alt="Your fish avatar"><div><b id="pName"></b><span id="pRank"></span></div></div>
+<p class="hint">Pick your fish colour</p><div id="swatches" class="swatches"></div>
+<div class="tiles two"><div class="tile"><b id="pMissions">0</b><span>Missions completed</span></div><div class="tile"><b id="pPlace">-</b><span>Leaderboard place</span></div></div>
+<div class="row"><button class="alt" data-go="dashboard">Back to dashboard</button></div></section>
+
+<section id="progress" class="panel" hidden><h1>Your progress</h1><div class="progress-content"><div class="stats" id="pStats"></div>
+<h2 class="mini">Last 10 rounds</h2><div id="dots" class="dots"></div>
+<div class="tbl"><table><thead><tr><th>Date</th><th>Level</th><th>Result</th><th>Pearls</th></tr></thead><tbody id="pRows"></tbody></table></div></div>
+<div class="row"><button class="alt" data-go="dashboard">Back to dashboard</button></div></section>
+
+<section id="leaderboard" class="panel" hidden><h1>Leaderboard</h1>
+<div class="tbl"><table><thead><tr><th>#</th><th>Player</th><th>Rank</th><th>Pearls</th><th>Streak</th></tr></thead><tbody id="lbRows"></tbody></table></div>
+<div class="row"><button class="alt" data-go="dashboard">Back to dashboard</button></div></section>
+
+<section id="error" class="panel" hidden><h1>The sea is quiet</h1>
+<div class="mascot"><img class="sad" src="images/fish2.svg" alt=""><p class="bubble">The game server did not answer. Check that it is running, then try again.</p></div>
+<div class="row"><button class="big2" data-evt="next">Retry</button><button class="alt" data-go="dashboard">Back to dashboard</button></div></section>
+</main><script type="module" src="js/main.js"></script></body></html>
